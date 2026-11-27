@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="theme-color" content="#0c322c">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{site}}">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat+Brush&family=Kalam:wght@400;700&display=swap">
+<link rel="stylesheet" href="{{base}}static/site.css">
+<link rel="icon" href="{{base}}static/favicon.svg" type="image/svg+xml">
+<script>try{var m=localStorage.getItem('saif-notes-theme');if(m==='light'||m==='dark')document.documentElement.setAttribute('data-mode',m)}catch(e){}</script>
+</head>
+<body>
+{{icons}}
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="brand" href="{{base}}"><svg class="ic"><use href="#ic-factory"/></svg><span>{{site}}</span></a>
+    <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    {{nav}}
+    <div class="mode" role="group" aria-label="Theme">
+      <button data-m="system">System</button><button data-m="light">Light</button><button data-m="dark">Dark</button>
+    </div>
+  </div>
+</header>
+<div class="unofficial" role="note"><strong>Unofficial · Community effort</strong> — not official SUSE documentation, not supported by SUSE.</div>
+<main class="notebook">
+{{body}}
+</main>
+<footer class="ftr">
+  <p>{{disclaimer}}</p>
+  <p class="soft">© {{year}} · Hand-drawn style study notes · <a href="#top" onclick="window.scrollTo({top:0,behavior:'smooth'});return false">Back to top ↑</a></p>
+</footer>
+<script src="{{base}}static/site.js" defer></script>
+</body>
+</html>

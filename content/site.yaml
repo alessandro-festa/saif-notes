@@ -1,0 +1,36 @@
+title: SAIF Notes
+description: Hand-drawn style study notes on SUSE AI Factory and SUSE AI Factory with NVIDIA, the product and every dependency underneath.
+disclaimer: "Unofficial community project. Not official SUSE documentation and not supported by SUSE or NVIDIA. Based on public sources (SUSE/aif source code, SUSE and NVIDIA documentation); versions reflect SAIF 2.4. Use at your own risk."
+parts:
+  - name: SUSE AI Factory
+    short: SAIF
+    description: The product itself, operator, extension, resources and how to run it.
+    groups:
+      - name: Basics
+        chapters: [what-is-saif, architecture, installing-saif, release-manifest]
+      - name: Using SAIF
+        chapters: [registries-and-credentials, settings, apps-and-catalog, blueprints, workloads]
+      - name: Reference
+        chapters: [custom-resources, air-gap, security-and-rbac, quick-revision]
+  - name: SAIF with NVIDIA
+    short: With NVIDIA
+    description: NVIDIA AI Enterprise inside SAIF, the operators, NIM, blueprints and platforms.
+    groups:
+      - name: Overview
+        chapters: [saif-with-nvidia]
+      - name: Infrastructure
+        chapters: [nvidia-gpu-operator, nvidia-network-operator]
+      - name: Models and apps
+        chapters: [nim-and-nim-operator, nvidia-blueprints, dynamo-and-nemo]
+      - name: Platforms
+        chapters: [runai, openshell]
+  - name: The Stack Underneath
+    short: Dependencies
+    description: Every layer SAIF relies on, from the OS to the AI apps in the SUSE library.
+    groups:
+      - name: Platform
+        chapters: [sles-and-sl-micro, rke2-and-k3s, rancher-prime-and-fleet, storage]
+      - name: SUSE AI Library
+        chapters: [ollama-and-vllm, open-webui, vector-databases, litellm, mlops-tools, slurm]
+      - name: Operations
+        chapters: [observability, suse-security]

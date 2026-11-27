@@ -1,0 +1,27 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <filter id="rough" filterUnits="userSpaceOnUse" x="-40" y="-40" width="3000" height="8000">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="rough-soft" filterUnits="userSpaceOnUse" x="-40" y="-40" width="3000" height="8000">
+    <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="1.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <marker id="ah" viewBox="0 0 10 10" refX="8.4" refY="5" markerWidth="11" markerHeight="11" markerUnits="userSpaceOnUse" orient="auto-start-reverse">
+    <path d="M1.4 1.8 L8.4 5 L1.4 8.2" style="fill:none;stroke:var(--line);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round"/>
+  </marker>
+</defs>
+<!-- icons: simple sketch glyphs, stroke = currentColor -->
+<symbol id="ic-factory" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 28V14l7 4v-4l7 4v-4l7 4V6h5v22z"/><path d="M8 23h3M15 23h3M22 23h3"/></g></symbol>
+<symbol id="ic-gpu" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="9" width="24" height="14" rx="2"/><circle cx="12" cy="16" r="3.5"/><circle cx="21" cy="16" r="3.5"/><path d="M7 23v4M11 23v4M15 23v4M19 23v4M23 23v4"/></g></symbol>
+<symbol id="ic-cluster" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="3" width="8" height="6" rx="1"/><rect x="3" y="22" width="8" height="6" rx="1"/><rect x="12" y="22" width="8" height="6" rx="1"/><rect x="21" y="22" width="8" height="6" rx="1"/><path d="M16 9v6M7 22v-4h18v4M16 15v7"/></g></symbol>
+<symbol id="ic-shield" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l11 4v8c0 7-5 11-11 14C10 26 5 22 5 15V7z"/><path d="M11 16l4 4 7-8"/></g></symbol>
+<symbol id="ic-chat" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h24v15H14l-6 5v-5H4z"/><path d="M10 12h12M10 16h8"/></g></symbol>
+<symbol id="ic-box" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l12 6v14l-12 6-12-6V9z"/><path d="M4 9l12 6 12-6M16 15v14"/></g></symbol>
+<symbol id="ic-gear" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="16" cy="16" r="4.5"/><path d="M16 3v4M16 25v4M3 16h4M25 16h4M6.8 6.8l2.8 2.8M22.4 22.4l2.8 2.8M6.8 25.2l2.8-2.8M22.4 9.6l2.8-2.8"/></g></symbol>
+<symbol id="ic-eye" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16s5-9 14-9 14 9 14 9-5 9-14 9S2 16 2 16z"/><circle cx="16" cy="16" r="4"/></g></symbol>
+<symbol id="ic-check" viewBox="0 0 32 32"><path d="M6 17l6 6L26 9" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="ic-bulb" viewBox="0 0 32 32"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20c-3-2-4-5-4-8a9 9 0 0118 0c0 3-1 6-4 8v3H11z"/><path d="M12 27h8M16 4V1M4 12H1M31 12h-3M7 4L5 2M25 4l2-2"/></g></symbol>
+<symbol id="ic-star" viewBox="0 0 32 32"><path d="M16 3l3.8 8.2 8.9 1-6.6 6 1.9 8.8L16 22.5 8 27l1.9-8.8-6.6-6 8.9-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+</svg>
