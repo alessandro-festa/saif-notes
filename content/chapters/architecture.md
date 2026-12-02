@@ -28,7 +28,7 @@ edge fl -> d "deploys"
 :::
 
 ## How the UI talks to the operator
-- **2.4**: the UI calls the operator Service through the Kubernetes **service proxy** of the `local` cluster.
+- **{{v.notes_saif}}**: the UI calls the operator Service through the Kubernetes **service proxy** of the `local` cluster.
 - **2.5 (in development)**: through a Rancher **APIService** at `/v1/aif-operator`, with a *SubjectAccessReview* on every request (401 / 403), CSRF header, no wildcard CORS.
 - Either way the browser never talks to a cluster directly: Rancher is the front door.
 

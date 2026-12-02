@@ -51,7 +51,7 @@ Keep credentials out of URLs and history. Put them in `~/.netrc` (or a CI secret
 machine dp.apps.rancher.io login <SA_USERNAME> password <SA_SECRET>
 
 # pip
-pip install --index-url https://dp.apps.rancher.io/libraries/python/simple/ vllm==0.34.0
+pip install --index-url https://dp.apps.rancher.io/libraries/python/simple/ vllm=={{v.vllm_lib}}
 # or once, for the environment
 export PIP_INDEX_URL=https://dp.apps.rancher.io/libraries/python/simple/
 ```

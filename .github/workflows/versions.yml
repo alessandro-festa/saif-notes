@@ -1,0 +1,37 @@
+# Monthly product-version check. Opens (or refreshes) a PR when a version moved, a manual entry
+# is due for re-verification, or a new SAIF minor release means the chapters need a review.
+# Run it any time from Actions -> versions -> Run workflow.
+# Needs: Settings -> Actions -> General -> "Allow GitHub Actions to create and approve pull requests".
+name: versions
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # 06:00 UTC on the 1st of every month
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - id: check
+        run: python3 tools/check_versions.py --write --report version-report.md
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: cat version-report.md >> "$GITHUB_STEP_SUMMARY"
+      # fails the job if an updated value breaks the site build
+      - run: python3 build.py
+      - if: steps.check.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/version-update
+          delete-branch: true
+          add-paths: content/versions.yaml
+          commit-message: "Update product versions (monthly check)"
+          title: "Product versions: monthly check"
+          body-path: version-report.md

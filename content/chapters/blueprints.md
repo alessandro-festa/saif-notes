@@ -31,7 +31,7 @@ spec:
 ```
 :::
 
-## Bundled blueprints (2.4)
+## Bundled blueprints ({{v.notes_saif}})
 | Blueprint | Components |
 |---|---|
 | **Simple Chatbot with RAG** | Ollama, Open WebUI, mcpo |
@@ -52,7 +52,7 @@ Need an NGC key, the **NIM Operator** and the Elastic **ECK operator**, and are 
 ## Catalogs
 - A **BlueprintCatalog** brands a group of blueprints: name, icon, maintainer, categories, featured members. The UI reads it; the operator does nothing with it.
 - **Default catalog**: *SUSE Blueprints* (categories rag, inference, agents), bundled or from Git.
-- **SUSE Partner Catalog**: synced by default from `github.com/suse/partner-blueprints` as a Fleet GitRepo. In 2.4: **Zentience Labs** (AlchemiStudio + vLLM), **Tensormesh** and **Traefik Labs**, supported by the partners.
+- **SUSE Partner Catalog**: synced by default from `github.com/suse/partner-blueprints` as a Fleet GitRepo. In {{v.notes_saif}}: **Zentience Labs** (AlchemiStudio + vLLM), **Tensormesh** and **Traefik Labs**, supported by the partners.
 - Blueprints point at repos **by identity, not URL**, so the same blueprint deploys against a mirror.
 - **Your catalogs**: Git repos listed in `Settings.blueprintCatalogs`.
 

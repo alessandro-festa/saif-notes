@@ -35,7 +35,7 @@ edge f -> c
 
 :::side
 :::box yellow Versions
-The SAIF requirements call for Rancher Prime **2.14.x**. The 2.4 chart accepts **≥ 2.10**, 2.5 will need **≥ 2.13**, and the 2.4 Elemental release manifest ships **2.15.3**.
+The SAIF requirements call for Rancher Prime **{{v.rancher_required}}**. The {{v.notes_saif}} chart accepts **≥ {{v.rancher_min_chart}}**, 2.5 will need **≥ 2.13**, and the {{v.saif}} Elemental release manifest ships **{{v.rancher_manifest}}**.
 :::
 :::
 

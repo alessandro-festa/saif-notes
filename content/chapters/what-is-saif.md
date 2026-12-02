@@ -51,7 +51,7 @@ edge fleet -> d2
 - **Workloads**: each install becomes an `AIWorkload` you can upgrade, roll back or retry.
 
 :::side
-| Library | Entries (2.4) | Charts from |
+| Library | Entries ({{v.notes_saif}}) | Charts from |
 |---|---|---|
 | SUSE AI | 16 | Application Collection, SUSE Registry |
 | NVIDIA AI | 121 | NVIDIA NGC |

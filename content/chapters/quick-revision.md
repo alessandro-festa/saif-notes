@@ -13,7 +13,7 @@ summary: The whole of SAIF on one page.
 | API group | `ai-factory.suse.com/v1alpha1` |
 | Operator namespace | `aif-operator` |
 | Chart | `oci://ghcr.io/suse/chart/aif-operator` |
-| Rancher Prime | 2.14.x per requirements (chart ≥ 2.10) |
+| Rancher Prime | {{v.rancher_required}} per requirements (chart ≥ {{v.rancher_min_chart}}) |
 | Libraries | SUSE AI (16), NVIDIA AI (121) |
 :::
 
@@ -35,7 +35,9 @@ summary: The whole of SAIF on one page.
 - Pull secrets: `suse-ai-pull-combined` (suse profile), `ngc-secret` + `ngc-api` (nvidia profile), delivered by a Fleet Bundle.
 
 :::side
-**Blueprints (2.4)**: Simple Chatbot with RAG · …with vLLM and Milvus · SUSE Inference Endpoint · NVIDIA RAG (minimal) · NVIDIA AI-Q with RAG.
+**Blueprints ({{v.notes_saif}})**: Simple Chatbot with RAG · …with vLLM and Milvus · SUSE Inference Endpoint · NVIDIA RAG (minimal) · NVIDIA AI-Q with RAG.
+
+**Versions**: all tracked on the [Product Versions](../versions/) page.
 
 **AppCo deprecations**: vLLM → vLLM OpenAI / vLLM Production Stack · Open WebUI Pipelines → Open WebUI Functions, mcpo.
 :::

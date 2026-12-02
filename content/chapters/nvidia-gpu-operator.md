@@ -46,12 +46,12 @@ The SAIF release manifest installs it with **precompiled drivers from `registry.
 :::
 :::
 
-## Values SAIF uses (2.4)
+## Values SAIF uses ({{v.saif|minor}})
 ```yaml
 driver:
   repository: registry.suse.com/third-party/nvidia
   usePrecompiled: true
-  version: "595"
+  version: "{{v.gpu_driver}}"
 cdi:
   nriPluginEnabled: true
 ```

@@ -281,3 +281,9 @@ code { overflow-wrap: anywhere; }
   .ch-title { gap: 10px; }
   .ch-title::before, .ch-title::after { width: 22px; }
 }
+
+/* ---------- versions page */
+tr.stale td { color: var(--accent); }
+.vtbl { table-layout: fixed; }
+.vtbl code { font-size: .72em; }
+.vtbl .vlist { font-size: 13px; }

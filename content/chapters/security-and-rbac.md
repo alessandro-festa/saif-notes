@@ -28,7 +28,7 @@ Runs as **non-root**, **read-only root filesystem**, **all capabilities dropped*
 
 - From 2.5 every API call carries **your** identity and gets a SubjectAccessReview: **401** without identity, **403** without permission.
 - Rancher **global admins** and **owners of the management cluster** hold all of these.
-- Known issue in 2.4: non-admin users need a **cluster-owner** binding; group-based owners may be refused.
+- Known issue in {{v.notes_saif}}: non-admin users need a **cluster-owner** binding; group-based owners may be refused.
 
 :::side
 :::box yellow Upgrade advice
