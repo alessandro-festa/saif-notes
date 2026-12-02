@@ -7,7 +7,7 @@
 
 Hand-drawn style study notes on **SUSE AI Factory** and **SUSE AI Factory with NVIDIA**: the product and every dependency underneath. A static site with no JavaScript framework and no runtime dependencies.
 
-> Community study notes based on public sources (the [SUSE/aif](https://github.com/SUSE/aif) source code, plus SUSE and NVIDIA documentation). Not official SUSE documentation. Versions reflect SAIF 2.4.
+> Community study notes based on public sources (the [SUSE/aif](https://github.com/SUSE/aif) source code, plus SUSE and NVIDIA documentation). Not official SUSE documentation. Versions reflect SAIF 2.4, updated for later SUSE Application Collection (AppCo) changes: the vLLM and Open WebUI Pipelines deprecations, and the AppCo Python libraries.
 
 ## Run it locally
 
@@ -71,6 +71,10 @@ edge op -> d "deploys"                                 # add "dash" or "both"
 ````
 
 Arrows are routed automatically: horizontal, vertical or right-angled. A diagram wider than about 470 units moves below the text at full width; narrower ones sit in the side column.
+
+## Save as PDF
+
+Every chapter (and the home page) has a **Save as PDF** button. It opens the browser's print dialog; choose *Save as PDF*. The print stylesheet in `static/site.css` (`@media print`) always prints in light mode, hides the navigation, keeps the box tints, diagrams and the unofficial disclaimer, avoids page breaks inside diagrams, boxes and code, and prints the source URLs. No build dependency is needed.
 
 ## Publish
 

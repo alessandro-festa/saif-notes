@@ -6,14 +6,16 @@ sources:
 ---
 ## Two libraries
 - The catalog is **embedded in the operator** and served to the UI.
-- **SUSE AI Library** (16 apps): all marked **Supported**, from Application Collection and SUSE Registry.
+- **SUSE AI Library** (16 apps in 2.4): all marked **Supported**, from Application Collection and SUSE Registry. Since then **vLLM** and **Open WebUI Pipelines** are deprecated in favour of newer AppCo apps. See [AppCo](../appco/).
 - **NVIDIA AI Library** (121 charts): generated from NGC, refreshed **weekly** by CI. About 80 carry the **Supported** chip, meaning NVIDIA AI Enterprise supported.
 
 :::side
 | SUSE AI Library | From |
 |---|---|
-| Ollama, vLLM, vLLM Production Stack | Application Collection |
-| Open WebUI, mcpo, Pipelines | Application Collection |
+| Ollama, vLLM OpenAI, vLLM Production Stack | Application Collection |
+| vLLM — **deprecated** | Application Collection |
+| Open WebUI, mcpo | Application Collection |
+| Open WebUI Pipelines — **deprecated** | Application Collection |
 | Milvus | Application Collection |
 | PyTorch, MLflow | Application Collection |
 | Slurm Operator, Slurm Bridge | Application Collection |

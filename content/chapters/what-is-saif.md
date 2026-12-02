@@ -45,7 +45,7 @@ edge fleet -> d2
 
 ## What it installs
 - **Apps**: single Helm charts from two libraries.
-    - **SUSE AI Library**: Ollama, vLLM, Open WebUI, Milvus, Qdrant, LiteLLM, Kubeflow, MLflow, PyTorch, Slurm…
+    - **SUSE AI Library**: Ollama, vLLM OpenAI, vLLM Production Stack, Open WebUI, Milvus, Qdrant, LiteLLM, Kubeflow, MLflow, PyTorch, Slurm… mostly from [AppCo](../appco/).
     - **NVIDIA AI Library**: NIM microservices, NIM Operator, GPU and Network Operators, Run:ai, NeMo, blueprints… from NGC.
 - **Blueprints**: a tested *set* of charts that work together, e.g. *Simple Chatbot with RAG* (Ollama + Open WebUI).
 - **Workloads**: each install becomes an `AIWorkload` you can upgrade, roll back or retry.

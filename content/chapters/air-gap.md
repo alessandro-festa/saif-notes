@@ -5,10 +5,11 @@ sources:
   - https://github.com/SUSE/aif/tree/main/docs/air-gap
   - https://documentation.suse.com/suse-ai-factory/latest/
 ---
-## Three things to mirror
+## What to mirror
 1. **Charts**: point the stable ClusterRepo names at your mirrors with `Settings.registryEndpoints`.
 2. **Images**: mirror them and configure **RKE2 private registries** (containerd mirrors) on every node. SAIF does **not** rewrite image references.
 3. **Git**: the GitOps repo and any blueprint catalogs on your own Git server, over HTTPS with a private CA.
+4. **Python packages** (for your own apps): download wheels from the AppCo Python index and serve them from an internal index. See [AppCo Python Libraries](../appco-python-libraries/).
 
 :::side
 ```diagram
@@ -31,7 +32,7 @@ edge cm -> h
 
 :::side
 :::box blue Models too
-Ollama, vLLM and NIM normally download weights at start-up. Air-gapped, pre-load them into a PVC; the SUSE guide has a worked Ollama example.
+Ollama, vLLM OpenAI and NIM normally download weights at start-up. Air-gapped, pre-load them into a PVC; the SUSE guide has a worked Ollama example.
 :::
 :::
 

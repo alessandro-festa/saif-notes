@@ -35,14 +35,14 @@ spec:
 | Blueprint | Components |
 |---|---|
 | **Simple Chatbot with RAG** | Ollama, Open WebUI, mcpo |
-| **…with vLLM and Milvus** | vLLM, Open WebUI, Milvus, mcpo |
-| **SUSE Inference Endpoint** | vLLM + LiteLLM, OpenAI-compatible API |
+| **…with vLLM and Milvus** | vLLM OpenAI (was vLLM), Open WebUI, Milvus, mcpo |
+| **SUSE Inference Endpoint** | vLLM OpenAI (was vLLM) + LiteLLM, OpenAI-compatible API |
 | **NVIDIA RAG (minimal)** <span class="tag nv">NVIDIA</span> | NVIDIA RAG blueprint, one ~24 GB GPU |
 | **NVIDIA AI-Q with RAG** <span class="tag nv">NVIDIA</span> | RAG blueprint + AI-Q web, reference 8 GPUs |
 
 :::side
 :::box green SUSE blueprints
-All components run on **SUSE images** from Application Collection and SUSE Registry. No NVIDIA account needed.
+All components run on **SUSE images** from Application Collection and SUSE Registry. No NVIDIA account needed. The deprecated **vLLM** app is replaced by **vLLM OpenAI** (or Production Stack for scale); check the component versions of your SAIF release.
 :::
 :::box nvidia NVIDIA blueprints
 Need an NGC key, the **NIM Operator** and the Elastic **ECK operator**, and are available to **SAIF with NVIDIA** customers. See [NVIDIA Blueprints](../nvidia-blueprints/).

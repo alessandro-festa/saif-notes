@@ -280,6 +280,10 @@ def load():
     return site, chapters, order
 
 
+PDF_BTN = ('<p class="pdf"><button class="pdf-b" type="button" data-print title="Opens the print dialog: '
+           'choose &quot;Save as PDF&quot;">&#10515; Save as PDF</button></p>')
+
+
 def url(slug=""):
     return BASE + (slug + "/" if slug else "")
 
@@ -329,10 +333,10 @@ def chapter_page(site, chapters, order, slug):
             '<a href="%s" rel="noopener">%s</a>' % (esc(u), esc(re.sub(r"^https?://(www\.)?", "", u).split("/")[0]))
             for u in c["sources"])
     body = ('<article class="chapter"><header class="ch-head"><div class="ch-eyebrow">%s</div>'
-            '<h1 class="ch-title">%s</h1>%s</header>%s%s%s</article>' % (
+            '<h1 class="ch-title">%s</h1>%s' + PDF_BTN + '</header>%s%s%s</article>') % (
                 esc(eyebrow), esc(c["title"]),
                 '<p class="ch-sum">%s</p>' % esc(c["summary"]) if c.get("summary") else "",
-                render_chapter_body(c["body"]), srcs, pn))
+                render_chapter_body(c["body"]), srcs, pn)
     return page(site, chapters, c["title"] + " · " + site["title"], body, slug, c.get("summary", ""))
 
 
@@ -354,7 +358,7 @@ def home_page(site, chapters):
             '<p class="toc-d">%s <span class="soft">· %d topics</span></p><div class="toc-body">%s</div></section>'
             % (n, esc(part["name"]), esc(part.get("description", "")), count, "".join(groups)))
     body = ('<div class="cover">%s</div><section class="contents"><div class="ch-eyebrow">Start here</div>'
-            '<h2 class="ch-title">Contents</h2>%s</section>' % (hero, "".join(parts_html)))
+            '<h2 class="ch-title">Contents</h2>' + PDF_BTN + '%s</section>') % (hero, "".join(parts_html))
     return page(site, chapters, site["title"], body)
 
 

@@ -30,7 +30,7 @@ edge a -> o
 ## In SAIF
 - The documented pipeline: **OpenTelemetry Collector → SUSE Observability**, with the **SUSE AI Observability Extension** (a GenAI StackPack, chart `oci://dp.apps.rancher.io/charts/suse-ai-observability-extension`) adding AI views.
 - GPU metrics: the Collector scrapes the **DCGM exporter** in `gpu-operator`.
-- Apps: **Open WebUI** (pipeline filter), **vLLM** and **Milvus** (metrics; Milvus traces too), your own apps with the **OpenLIT** SDK.
+- Apps: **Open WebUI** (OpenTelemetry filter; it used to run on **Pipelines**, now deprecated, so move it to an Open WebUI Filter function), **vLLM OpenAI** / **Production Stack** and **Milvus** (metrics; Milvus traces too), your own apps with the **OpenLIT** SDK (installable from the [AppCo Python libraries](../appco-python-libraries/)).
 - The SAIF UI itself shows **workload health** (phase, per-pod issues) and **CPU / memory / GPU gauges** per cluster when you pick targets.
 - The operator exposes its own controller metrics on `:8443`.
 
