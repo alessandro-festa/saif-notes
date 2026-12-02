@@ -246,6 +246,7 @@ def render_chapter_body(text):
 
 # ============================================================ versions
 VERSIONS = {}   # filled by load(): content/versions.yaml
+VERSION_SAFE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+\-]{0,63}$")
 
 
 def load_versions():
@@ -263,6 +264,9 @@ def subst_versions(text, where="?"):
         if e is None:
             raise SystemExit("unknown version key {{v.%s}} in %s (add it to content/versions.yaml)" % (key, where))
         v = e["value"]
+        for item in (v if isinstance(v, list) else [v]):
+            if str(item) and not VERSION_SAFE.match(str(item)):   # never let a value inject HTML/Markdown
+                raise SystemExit("unsafe value for version key %s in content/versions.yaml: %r" % (key, item))
         v = ", ".join(v) if isinstance(v, list) else str(v)
         if flt == "minor":
             v = ".".join(v.split(".")[:2])

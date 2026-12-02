@@ -24,6 +24,16 @@ VFILE = os.path.join(ROOT, "content", "versions.yaml")
 APPCO = "https://api.apps.rancher.io/v1"
 STALE_APP_DAYS = 120   # an AppCo app not updated for this long is probably deprecated
 TODAY = dt.date.today()
+# Upstream data is untrusted: it ends up in versions.yaml, the site and the PR body. Only accept
+# plain version / slug tokens, so nothing can inject YAML, Markdown or HTML.
+SAFE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+\-]{0,63}$")
+
+
+def safe(v):
+    for item in (v if isinstance(v, list) else [v]):
+        if not isinstance(item, str) or not SAFE.match(item):
+            raise ValueError("rejected unsafe upstream value %r" % (item,))
+    return v
 
 
 def _ssl_ctx():
@@ -138,8 +148,7 @@ def set_line(text, key, field, value):
     """Replace (or add after value:) the single line `    field: ...` inside the `  key:` block."""
     m = re.search(r"^  %s:\n((?:    .*\n?)*)" % re.escape(key), text, flags=re.M)
     block = m.group(1)
-    line = "    %s: %s" % (field, json.dumps(value) if not isinstance(value, list) else
-                           "[" + ", ".join(value) + "]")
+    line = "    %s: %s" % (field, json.dumps(value))   # JSON is valid single-line YAML
     if re.search(r"^    %s:.*$" % field, block, flags=re.M):
         nb = re.sub(r"^    %s:.*$" % field, lambda _: line, block, count=1, flags=re.M)
     else:
@@ -173,9 +182,10 @@ def main():
             continue
         try:
             new, note = CHECKERS[c["type"]](c, ctx)
+            new = safe(new)
         except Exception as ex:  # keep going; report the failure
             errors.append(key)
-            rows.append((key, e["label"], fmt(old), "?", "ERROR", str(ex)[:120]))
+            rows.append((key, e["label"], fmt(old), "?", "ERROR", re.sub(r"[^\w .:/()'-]", " ", str(ex))[:120]))
             ctx[key] = old
             continue
         ctx[key] = new
