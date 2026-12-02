@@ -19,7 +19,7 @@ grid 160 46 26 40
 node nb 0,0 "Notebook" "Kubeflow" b
 node tr 1,0 "Training job" "PyTorch on GPUs" g
 node ml 2,0 "MLflow" "metrics, models" y
-node sv 1,1 "Serving" "vLLM / KServe / NIM" o
+node sv 1,1 "Serving" "vLLM OpenAI / KServe / NIM" o
 edge nb -> tr
 edge tr -> ml "log"
 edge ml -> sv "register → deploy"
@@ -34,7 +34,7 @@ edge ml -> sv "register → deploy"
 
 :::side
 :::box green All SUSE-built
-These come from SUSE registries with SUSE images, part of the vendor-neutral SUSE AI Library.
+These come from SUSE registries with SUSE images, part of the vendor-neutral SUSE AI Library. Install the Python your notebooks and training code need (`torch` helpers, `accelerate`, `mlflow` client…) from the [AppCo Python libraries](../appco-python-libraries/) to keep the same provenance.
 :::
 :::
 

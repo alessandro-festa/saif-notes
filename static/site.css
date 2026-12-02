@@ -237,9 +237,37 @@ svg.dg .dn { fill: var(--soft); font-size: 13px; }
   .mode { display: none; }
   .hdr.menu .mode { display: flex; }
 }
+
+/* ---------- "Save as PDF" button + print layout (each page prints to a clean PDF) */
+.pdf { margin: 12px 0 0; text-align: center; }
+.pdf-b { font: 15px var(--f-body); color: var(--ink); background: none; cursor: pointer;
+         border: 1.7px solid var(--line); border-radius: 99px; padding: 3px 14px; }
+.pdf-b:hover { background: var(--hl); }
 @media print {
-  .hdr, .pn, .ftr { display: none; }
+  :root, :root[data-mode="dark"], :root:not([data-mode="light"]) {
+    --paper: #fff; --desk: #fff; --ink: #0c322c; --soft: #4f6661; --title: #00784f; --accent: #e0581f;
+    --link: #2148c9; --line: #33463f; --hl: #cdf1e0;
+    --t-g: #e2f6ec; --t-b: #e6edfe; --t-y: #fcf1c6; --t-r: #fde3da; --t-p: #efe7fb;
+    --t-n: #ecf6d6; --t-a: #fde0e1; --t-o: #ffecdf; --nv: #5f9600; --amd: #c8102e;
+    --dot: transparent; --fs: 13px;
+    color-scheme: light;
+  }
+  @page { margin: 14mm 12mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html { scroll-padding-top: 0; }
   body { background: #fff; }
+  .hdr, .pn, .mode, .burger, .pdf { display: none !important; }
+  .notebook { max-width: none; padding: 0; }
+  .unofficial { margin: 0 0 8px; max-width: none; }
+  .ftr { display: block; max-width: none; padding: 10px 0 0; font-size: 10px; }
+  .ftr .soft { display: none; }
+  .ch-head { margin: 6px 0 14px; }
+  .sec.cols { gap: 10px 24px; }
+  h2, h3, .sec-h { break-after: avoid; }
+  figure.dgw, pre.cmd, .bx, .short, table, .tbl-wrap, .col-s, .cover-card { break-inside: avoid; }
+  .col-s figure.dgw { max-width: 62%; margin-left: auto; margin-right: auto; }
+  .srcs a::after { content: " (" attr(href) ")"; font-size: .85em; color: var(--soft); }
+  a { background-image: none; }
 }
 
 /* ---------- overflow guards (mobile) */

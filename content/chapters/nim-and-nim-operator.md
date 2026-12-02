@@ -68,7 +68,7 @@ spec:
 
 ## NIM or vLLM?
 - **NIM**: NVIDIA-tuned, NVIDIA AI Enterprise supported, NGC key needed. Part of SAIF with NVIDIA.
-- **vLLM** (SUSE library): open source, SUSE images, any open model from Hugging Face.
+- **vLLM OpenAI / vLLM Production Stack** (SUSE library, AppCo): open source, SUSE images, any open model from Hugging Face.
 - Both expose an OpenAI-style API, so **LiteLLM** or Open WebUI can sit in front of either.
 
 :::short

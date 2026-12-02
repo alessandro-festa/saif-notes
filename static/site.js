@@ -32,6 +32,11 @@
   document.addEventListener('click', function (e) { if (!e.target.closest('.dd-p')) closeAll(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeAll(); });
 
+  // "Save as PDF": the print stylesheet turns each page into a clean, light-mode PDF
+  document.querySelectorAll('[data-print]').forEach(function (b) {
+    b.addEventListener('click', function () { closeAll(); window.print(); });
+  });
+
   // mobile menu
   var hdr = document.querySelector('.hdr'), burger = document.querySelector('.burger');
   if (burger) burger.addEventListener('click', function () {

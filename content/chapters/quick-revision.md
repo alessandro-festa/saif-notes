@@ -31,11 +31,13 @@ summary: The whole of SAIF on one page.
 :::
 
 ## Credentials
-- **Application Collection** (`dp.apps.rancher.io`), **SUSE Registry** (`registry.suse.com`), **NGC** (`$oauthtoken` + API key).
+- **Application Collection** (`dp.apps.rancher.io`: charts, images and the Python index `/libraries/python/simple/`), **SUSE Registry** (`registry.suse.com`), **NGC** (`$oauthtoken` + API key).
 - Pull secrets: `suse-ai-pull-combined` (suse profile), `ngc-secret` + `ngc-api` (nvidia profile), delivered by a Fleet Bundle.
 
 :::side
 **Blueprints (2.4)**: Simple Chatbot with RAG · …with vLLM and Milvus · SUSE Inference Endpoint · NVIDIA RAG (minimal) · NVIDIA AI-Q with RAG.
+
+**AppCo deprecations**: vLLM → vLLM OpenAI / vLLM Production Stack · Open WebUI Pipelines → Open WebUI Functions, mcpo.
 :::
 
 ## The stack

@@ -8,12 +8,12 @@ sources:
 ## Three sources
 | Source | Charts | Images | Needs |
 |---|---|---|---|
-| **SUSE Application Collection** | `oci://dp.apps.rancher.io/charts` | `dp.apps.rancher.io` | user + access token |
+| **SUSE Application Collection** | `oci://dp.apps.rancher.io/charts` | `dp.apps.rancher.io` | user + access token, or service account |
 | **SUSE Registry (AI)** | `oci://registry.suse.com/ai/charts` | `registry.suse.com` | user `regcode` + SCC registration code |
 | **NVIDIA NGC** | `https://helm.ngc.nvidia.com/...` | `nvcr.io` | user `$oauthtoken` + NGC API key |
 
 :::side
-- **Application Collection**: Ollama, Open WebUI, Milvus, vLLM, PyTorch, MLflow, Slurm…
+- **Application Collection**: Ollama, Open WebUI, Milvus, vLLM OpenAI, vLLM Production Stack, PyTorch, MLflow, Slurm… The same credential also opens the **Python index** `dp.apps.rancher.io/libraries/python/simple/`. See [AppCo Python Libraries](../appco-python-libraries/).
 - **SUSE Registry**: LiteLLM, Qdrant, Kubeflow.
 - **NGC**: NIM, operators, Run:ai, NeMo, blueprints.
 :::
