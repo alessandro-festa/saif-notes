@@ -12,7 +12,7 @@ sources:
 :::side
 | AppCo chart | Adds | Status |
 |---|---|---|
-| **Open WebUI** | the chat UI | current |
+| **Open WebUI** | the chat UI ({{v.open_webui}}) | current |
 | **Open WebUI mcpo** | exposes **MCP** tool servers as OpenAPI tools | current |
 | **Open WebUI Pipelines** | custom Python filters / flows in the request path | **deprecated** |
 :::

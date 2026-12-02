@@ -40,7 +40,7 @@ curl http://ollama:11434/v1/chat/completions \
 :::
 
 ## vLLM OpenAI
-- The AppCo **vLLM OpenAI** app packages vLLM's **OpenAI-compatible server** (`containers/vllm-openai`): Completions, Chat Completions, Embeddings.
+- The AppCo **vLLM OpenAI** app packages vLLM's **OpenAI-compatible server** (container `containers/vllm-openai`, currently {{v.vllm_openai}}): Completions, Chat Completions, Embeddings.
 - The replacement for the old vLLM app in **…with vLLM and Milvus** and the **SUSE Inference Endpoint** (with LiteLLM in front).
 - Gated Hugging Face models need a token (the Inference Endpoint blueprint expects a `huggingface-token` Secret).
 - Any OpenAI SDK, Open WebUI or LiteLLM can talk to it unchanged.
@@ -59,7 +59,7 @@ edge hf -> v "download" dash
 :::
 
 ## vLLM Production Stack
-- New in 2.4: a **router** in front of **several vLLM engines**, with **KV-cache sharing** and prefix-aware routing.
+- New in 2.4 (AppCo chart `vllm-stack`, currently {{v.vllm_stack}}): a **router** in front of **several vLLM engines**, with **KV-cache sharing** and prefix-aware routing.
 - Pick it when one server is not enough: many users, several models, or long shared prompts (RAG, agents).
 - Same OpenAI-compatible API at the router, so clients don't change when you move up from vLLM OpenAI.
 

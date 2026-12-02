@@ -6,7 +6,7 @@ sources:
   - https://documentation.suse.com/suse-ai-factory/latest/
 ---
 ## Before you start
-- **SLES 16** nodes running **RKE2**, with **Rancher Prime** on the management cluster. The SAIF requirements call for **Rancher Prime 2.14.x** (the 2.4 chart itself accepts `>= 2.10`; 2.5 will need `>= 2.13`).
+- **SLES {{v.sles}}** nodes running **RKE2**, with **Rancher Prime** on the management cluster. The SAIF requirements call for **Rancher Prime {{v.rancher_required}}** (the {{v.notes_saif}} chart itself accepts `>= {{v.rancher_min_chart}}`; 2.5 will need `>= 2.13`).
 - Rancher's CRDs present: `uiplugins.catalog.cattle.io`, `clusterrepos.catalog.cattle.io`.
 - Kubernetes 1.24+ and Helm 3 or 4.
 - A **SUSE AI Factory subscription**: it gives access to the Application Collection and SUSE Registry charts.
@@ -35,7 +35,7 @@ Multi-node clusters need distributed storage (Longhorn or NFS).
 
 ## Install the operator
 ```bash
-helm install aif-operator oci://ghcr.io/suse/chart/aif-operator:2.4.0 \
+helm install aif-operator oci://ghcr.io/suse/chart/aif-operator:{{v.saif}} \
   --namespace aif-operator --create-namespace \
   -f aif-values.yaml          # credentials: applicationCollection, suseRegistry, nvidia
 ```
@@ -75,9 +75,9 @@ edge ext -> pl
 :::
 
 ## The full-stack way: the release manifest
-- SAIF also publishes a **release manifest** image, `oci://ghcr.io/suse/aif-uc-release-manifest:2.4.0`. **`elemental3 customize`** turns it into one RAW, ISO or qcow2 image with SLES, RKE2, cert-manager, Rancher Prime, storage, GPU Operator and aif-operator.
+- SAIF also publishes a **release manifest** image, `oci://ghcr.io/suse/aif-uc-release-manifest:{{v.saif}}`. **`elemental3 customize`** turns it into one RAW, ISO or qcow2 image with SLES, RKE2, cert-manager, Rancher Prime, storage, GPU Operator and aif-operator.
 - The image has a read-only root (`/var` persists) and an embedded MetalLB for the API VIP.
-- See [Release Manifest](../release-manifest/) for what 2.4 pins.
+- See [Release Manifest](../release-manifest/) for what {{v.saif|minor}} pins.
 
 :::side
 :::box blue Two paths

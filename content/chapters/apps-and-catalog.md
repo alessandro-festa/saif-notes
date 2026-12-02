@@ -6,7 +6,7 @@ sources:
 ---
 ## Two libraries
 - The catalog is **embedded in the operator** and served to the UI.
-- **SUSE AI Library** (16 apps in 2.4): all marked **Supported**, from Application Collection and SUSE Registry. Since then **vLLM** and **Open WebUI Pipelines** are deprecated in favour of newer AppCo apps. See [AppCo](../appco/).
+- **SUSE AI Library** (16 apps in {{v.notes_saif}}): all marked **Supported**, from Application Collection and SUSE Registry. Since then **vLLM** and **Open WebUI Pipelines** are deprecated in favour of newer AppCo apps. See [AppCo](../appco/).
 - **NVIDIA AI Library** (121 charts): generated from NGC, refreshed **weekly** by CI. About 80 carry the **Supported** chip, meaning NVIDIA AI Enterprise supported.
 
 :::side

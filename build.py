@@ -244,15 +244,50 @@ def render_chapter_body(text):
     return "\n".join(out)
 
 
+# ============================================================ versions
+VERSIONS = {}   # filled by load(): content/versions.yaml
+VERSION_SAFE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._+\-]{0,63}$")
+
+
+def load_versions():
+    data = yaml.safe_load(open(os.path.join(CONTENT, "versions.yaml"), encoding="utf-8"))
+    VERSIONS.clear()
+    VERSIONS.update(data)
+    return data
+
+
+def subst_versions(text, where="?"):
+    """{{v.key}}, {{v.key|minor}}, {{v.key|major}} -> the value from content/versions.yaml."""
+    def repl(m):
+        key, flt = m.group(1), m.group(2)
+        e = VERSIONS["versions"].get(key)
+        if e is None:
+            raise SystemExit("unknown version key {{v.%s}} in %s (add it to content/versions.yaml)" % (key, where))
+        v = e["value"]
+        for item in (v if isinstance(v, list) else [v]):
+            if str(item) and not VERSION_SAFE.match(str(item)):   # never let a value inject HTML/Markdown
+                raise SystemExit("unsafe value for version key %s in content/versions.yaml: %r" % (key, item))
+        v = ", ".join(v) if isinstance(v, list) else str(v)
+        if flt == "minor":
+            v = ".".join(v.split(".")[:2])
+        elif flt == "major":
+            v = v.split(".")[0]
+        elif flt:
+            raise SystemExit("unknown version filter |%s in %s" % (flt, where))
+        return v
+    return re.sub(r"\{\{\s*v\.(\w+)(?:\|(\w+))?\s*\}\}", repl, text)
+
+
 # ============================================================ site model
 def load():
-    site = yaml.safe_load(open(os.path.join(CONTENT, "site.yaml")))
+    load_versions()
+    site = yaml.safe_load(subst_versions(open(os.path.join(CONTENT, "site.yaml")).read(), "site.yaml"))
     chapters = {}
     cdir = os.path.join(CONTENT, "chapters")
     for fn in sorted(os.listdir(cdir)):
         if not fn.endswith(".md"):
             continue
-        raw = open(os.path.join(cdir, fn), encoding="utf-8").read()
+        raw = subst_versions(open(os.path.join(cdir, fn), encoding="utf-8").read(), fn)
         m = re.match(r"^---\n(.*?)\n---\n(.*)$", raw, flags=re.S)
         if not m:
             raise SystemExit("missing front matter: " + fn)
@@ -315,6 +350,7 @@ def page(site, chapters, title, body, current=None, desc=""):
                .replace("{{icons}}", open(os.path.join(ROOT, "templates", "icons.svg")).read())
                .replace("{{body}}", body)
                .replace("{{year}}", time.strftime("%Y"))
+               .replace("{{checked}}", esc(str(VERSIONS.get("checked", "?"))))
                .replace("{{disclaimer}}", esc(site["disclaimer"])))
 
 
@@ -341,7 +377,7 @@ def chapter_page(site, chapters, order, slug):
 
 
 def home_page(site, chapters):
-    home = open(os.path.join(CONTENT, "home.md"), encoding="utf-8").read()
+    home = subst_versions(open(os.path.join(CONTENT, "home.md"), encoding="utf-8").read(), "home.md")
     store = []
     hero = restore(render_blocks(md(fenced_specials(home, store)), store), store)
     parts_html = []
@@ -362,6 +398,35 @@ def home_page(site, chapters):
     return page(site, chapters, site["title"], body)
 
 
+def versions_page(site, chapters):
+    """Generated page: every tracked product version, where it comes from, when it was checked."""
+    rows = []
+    for key, e in VERSIONS["versions"].items():
+        v = e["value"]
+        v = ", ".join(v) if isinstance(v, list) else str(v)
+        kind = e.get("check", {}).get("type", "manual")
+        how = ("checked by hand on %s" % e.get("verified", "?")) if kind == "manual" else "auto · " + kind
+        detail = e.get("note", "")
+        stale = "STALE" in detail
+        src = '<a href="%s" rel="noopener" title="source">&#8599;</a>' % esc(e["source"]) if e.get("source") else ""
+        val = '<strong>%s</strong>' % esc(v or "—") if len(v) < 30 else '<span class="vlist">%s</span>' % esc(v)
+        rows.append('<tr%s><td>%s<br><code>%s</code></td><td>%s</td><td>%s</td><td>%s</td><td>%s</td></tr>' % (
+            ' class="stale"' if stale else "", esc(e["label"]), esc(key), val, esc(how), esc(detail), src))
+    body = (
+        '<article class="chapter"><header class="ch-head"><div class="ch-eyebrow">Reference</div>'
+        '<h1 class="ch-title">Product Versions</h1><p class="ch-sum">Every version quoted in these notes, '
+        'from one file (<code>content/versions.yaml</code>). Last checked against upstream on <strong>%s</strong>.</p>%s</header>'
+        '<section class="sec"><div class="tbl-wrap"><table class="vtbl"><colgroup><col style="width:31%%"><col style="width:20%%"><col style="width:17%%">'
+        '<col style="width:27%%"><col style="width:5%%"></colgroup><thead><tr><th>What</th><th>Version</th>'
+        '<th>Checked</th><th>Detail</th><th></th></tr></thead><tbody>%s</tbody></table></div>'
+        '<div class="bx tint-blue"><div class="bxh">How it stays current</div><p><code>python3 tools/check_versions.py</code> '
+        'compares these values with the SAIF GitHub releases and release manifest and the public AppCo API. '
+        'A monthly GitHub Action runs it and opens a pull request when something moved, listing the chapters to re-read. '
+        'Rows marked <em>STALE</em> are AppCo apps with no update for months, usually deprecated.</p></div>'
+        '</section></article>' % (esc(str(VERSIONS.get("checked", "?"))), PDF_BTN, "".join(rows)))
+    return page(site, chapters, "Product Versions · " + site["title"], body, desc="Product versions tracked by SAIF Notes.")
+
+
 def build():
     site, chapters, order = load()
     if os.path.isdir(OUT):
@@ -373,6 +438,8 @@ def build():
         d = os.path.join(OUT, slug)
         os.makedirs(d)
         open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(chapter_page(site, chapters, order, slug))
+    os.makedirs(os.path.join(OUT, "versions"))
+    open(os.path.join(OUT, "versions", "index.html"), "w", encoding="utf-8").write(versions_page(site, chapters))
     # 404 + nojekyll for GitHub Pages
     open(os.path.join(OUT, "404.html"), "w").write(page(site, chapters, "Not found", (
         '<article class="chapter"><header class="ch-head"><h1 class="ch-title">Page not found</h1></header>'

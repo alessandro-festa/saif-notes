@@ -1,6 +1,6 @@
 title: SAIF Notes
 description: Hand-drawn style study notes on SUSE AI Factory and SUSE AI Factory with NVIDIA, the product and every dependency underneath.
-disclaimer: "Unofficial community project. Not official SUSE documentation and not supported by SUSE or NVIDIA. Based on public sources (SUSE/aif source code, SUSE and NVIDIA documentation); versions reflect SAIF 2.4, updated for later SUSE Application Collection changes. Use at your own risk."
+disclaimer: "Unofficial community project. Not official SUSE documentation and not supported by SUSE or NVIDIA. Based on public sources (SUSE/aif source code, SUSE and NVIDIA documentation); versions reflect SAIF {{v.notes_saif}}, updated for later SUSE Application Collection changes. Use at your own risk."
 parts:
   - name: SUSE AI Factory
     short: SAIF

@@ -8,7 +8,7 @@ sources:
 ## RKE2
 - **Security-focused** Kubernetes: CIS-hardening profiles, FIPS options, SELinux support.
 - Uses **containerd**; control-plane components run as static pods.
-- The default Kubernetes for SAIF GPU clusters; the 2.4 release manifest pins **RKE2 1.36**.
+- The default Kubernetes for SAIF GPU clusters; the {{v.saif|minor}} release manifest pins **RKE2 {{v.rke2|minor}}**.
 
 :::side
 | | RKE2 | K3s |

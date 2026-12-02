@@ -23,11 +23,13 @@ python3 build.py --serve            # http://127.0.0.1:8000, rebuilds on every s
 ```
 content/
   site.yaml          parts, groups and chapter order (drives the navigation and contents)
+  versions.yaml      every product version, used as {{v.key}} placeholders
   home.md            cover page (HTML + one diagram)
   chapters/*.md      one file per chapter
 templates/           base.html (page shell), icons.svg (filters, arrow marker, icons)
 static/              site.css (hand-drawn style, light/dark), site.js (menus, theme), favicon
 build.py             the builder (Markdown + custom blocks + diagram DSL)
+tools/check_versions.py   checks versions.yaml against upstream (GitHub, AppCo)
 ```
 
 ## Writing a chapter
@@ -71,6 +73,29 @@ edge op -> d "deploys"                                 # add "dash" or "both"
 ````
 
 Arrows are routed automatically: horizontal, vertical or right-angled. A diagram wider than about 470 units moves below the text at full width; narrower ones sit in the side column.
+
+## Product versions
+
+Every product version quoted in the notes lives in **`content/versions.yaml`**. Never type a version in a chapter: write a placeholder.
+
+```markdown
+helm install aif-operator oci://ghcr.io/suse/chart/aif-operator:{{v.saif}}
+The {{v.saif|minor}} release manifest pins RKE2 {{v.rke2|minor}}.
+```
+
+`|minor` gives `2.4` from `2.4.0`, `|major` gives `2`. The build fails on an unknown key. All values are listed on the generated **/versions/** page, linked from the footer.
+
+**Refresh them**
+
+```bash
+python3 tools/check_versions.py           # report: what moved upstream, which chapters to re-read
+python3 tools/check_versions.py --write   # update the values in content/versions.yaml
+```
+
+- *auto* entries come from the SAIF GitHub releases, the SAIF release manifest **at the released tag**, and the public AppCo API (apps, Python libraries, the SUSE AI stack). AppCo apps with no update for 120+ days are flagged **STALE** (usually deprecated).
+- *manual* entries (e.g. the Rancher version the docs require) carry a `verified:` date and are flagged after `review_after_days`.
+- `notes_saif` is the release the prose describes. When a new SAIF minor ships, the report asks you to re-read the chapters and then bump it by hand.
+- `.github/workflows/versions.yml` runs the check on the 1st of each month (or on demand from the Actions tab) and opens a PR with the report. It needs *Settings → Actions → General → Allow GitHub Actions to create and approve pull requests*.
 
 ## Save as PDF
 

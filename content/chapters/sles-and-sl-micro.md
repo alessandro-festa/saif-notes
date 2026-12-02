@@ -14,7 +14,7 @@ sources:
 | Updates | packages (zypper) | transactional, roll back on failure |
 | Typical use | classic data center nodes | edge, appliances, image-built fleets |
 
-- The SAIF docs prescribe **SLES 16**. SL Micro is SUSE's immutable OS for edge and appliances (the older SUSE AI 1.0 docs listed SL Micro 6.1).
+- The SAIF docs prescribe **SLES {{v.sles}}**. SL Micro is SUSE's immutable OS for edge and appliances (the older SUSE AI 1.0 docs listed SL Micro 6.1).
 
 :::side
 :::box green Why it matters for GPUs
@@ -31,7 +31,7 @@ The NVIDIA driver is a kernel module. SUSE ships **precompiled NVIDIA drivers** 
 :::side
 ```diagram
 grid 175 46 26 40
-node m 0,0 "release manifest" "SAIF 2.4" y
+node m 0,0 "release manifest" "SAIF {{v.saif|minor}}" y
 node e 1,0 "elemental customize" "build" plain
 node i 2,0 "OS image" "raw / qcow2 / AMI" b
 node n 1,1 "GPU node" "boots ready" g
