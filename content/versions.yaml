@@ -17,7 +17,7 @@
 #   manual          not checkable automatically; re-verify by hand, flagged after review_after_days
 #
 # Keep each entry's "value:" on a single line: the checker rewrites that line in place.
-checked: "2026-12-02"
+checked: "2027-01-01"
 review_after_days: 90
 versions:
   notes_saif:
@@ -27,12 +27,12 @@ versions:
     verified: "2026-12-02"
   saif:
     label: Latest SAIF release (aif-operator)
-    value: "2.4.0"
+    value: "2.5.0"
     check: {type: github-release, repo: SUSE/aif, prefix: aif-operator-}
     source: https://github.com/SUSE/aif/releases
   rke2:
     label: RKE2 (release manifest core platform)
-    value: "1.36.4"
+    value: "1.36.6"
     check: {type: aif-manifest, core: true}
     source: https://github.com/SUSE/aif/tree/main/uc-release-manifest
   gpu_operator:
@@ -52,12 +52,12 @@ versions:
     source: https://github.com/SUSE/aif/tree/main/uc-release-manifest
   rancher_manifest:
     label: Rancher Prime (release manifest)
-    value: "2.14.3"
+    value: "2.15.3"
     check: {type: aif-manifest, chart: rancher}
     source: https://github.com/SUSE/aif/tree/main/uc-release-manifest
   local_path:
     label: local-path-provisioner (release manifest)
-    value: "0.0.36"
+    value: "0.0.37"
     check: {type: aif-manifest, chart: local-path-provisioner}
     source: https://github.com/SUSE/aif/tree/main/uc-release-manifest
   suse_storage:
@@ -85,43 +85,43 @@ versions:
     verified: "2026-12-02"
   vllm_openai:
     label: vLLM OpenAI (AppCo container)
-    value: "0.34.0"
-    note: "updated 2026-12-02"
+    value: "0.35.0"
+    note: "updated 2026-12-31"
     check: {type: appco-app, slug: vllm-openai, format: CONTAINER}
     source: https://apps.rancher.io/applications/vllm-openai
   vllm_stack:
     label: vLLM Production Stack (AppCo chart vllm-stack)
-    value: "0.1.13"
-    note: "chart 0.1.13, updated 2026-12-02"
+    value: "0.1.14"
+    note: "chart 0.1.14, updated 2026-12-31"
     check: {type: appco-app, slug: vllm-stack, format: HELM_CHART}
     source: https://apps.rancher.io/applications/vllm-stack
   ollama:
     label: Ollama (AppCo chart)
-    value: "0.40.14"
-    note: "chart 1.95.0, updated 2026-11-05"
+    value: "0.40.26"
+    note: "chart 1.99.0, updated 2026-12-30"
     check: {type: appco-app, slug: ollama, format: HELM_CHART}
     source: https://apps.rancher.io/applications/ollama
   open_webui:
     label: Open WebUI (AppCo chart)
-    value: "0.13.5"
-    note: "chart 18.5.0, updated 2026-12-02"
+    value: "0.14.3"
+    note: "chart 19.3.0, updated 2026-12-30"
     check: {type: appco-app, slug: open-webui, format: HELM_CHART}
     source: https://apps.rancher.io/applications/open-webui
   open_webui_mcpo:
     label: Open WebUI mcpo (AppCo chart)
     value: "0.0.20"
-    note: "chart 2.0.0, updated 2026-12-02"
+    note: "chart 2.0.0, updated 2026-12-30"
     check: {type: appco-app, slug: open-webui-mcpo, format: HELM_CHART}
     source: https://apps.rancher.io/applications/open-webui-mcpo
   milvus:
     label: Milvus (AppCo chart)
     value: "2.6.21"
-    note: "chart 5.0.25, updated 2026-12-02"
+    note: "chart 5.0.25, updated 2026-12-29"
     check: {type: appco-app, slug: milvus, format: HELM_CHART}
     source: https://apps.rancher.io/applications/milvus
   vllm_lib:
     label: vllm (AppCo Python library)
-    value: "0.34.0"
+    value: "0.36.0"
     note: "status ACTIVE"
     check: {type: appco-library, slug: vllm}
     source: https://apps.rancher.io/libraries/python/vllm
